@@ -53,8 +53,9 @@ from the main menu. New databases are stored under `data/databases/`. Dropping
 a database asks for confirmation before removing its directory and contents.
 Choose **5** to exit.
 
-The database menu currently only displays a heading and returns; table and
-record operations are not implemented yet.
+After a successful connection, the database menu displays table and record
+options. Selecting options 1–7 reports that the operation is not implemented
+yet. Choose **8** to return to the main menu.
 
 You can also launch the application from another working directory by passing
 the full path to `dbms.sh`:
@@ -78,8 +79,17 @@ not determine where project files or data are found.
 Database names may contain letters, numbers, underscores, and hyphens. The drop
 prompt accepts `y`, `Y`, `yes`, `Yes`, or `YES`; any other answer cancels.
 
-The database menu currently displays a heading and returns. Table and record
-operations are placeholders and are not implemented yet.
+The database menu displays the following options, but these operations are
+placeholders and are not implemented yet:
+
+1. Create Table
+2. List Tables
+3. Drop Table
+4. Insert Into Table
+5. Select From Table
+6. Delete From Table
+7. Update Table
+8. Back To Main Menu
 
 ## Project structure
 
