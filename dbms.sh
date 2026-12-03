@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
-# Bootstrap the config path from this entry point; config.sh then provides all
-# project paths used by the rest of the application.
+# Find config relative to this script so launch location does not matter.
 _DBMS_ENTRY_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)" || exit 1
 source "${_DBMS_ENTRY_DIR}/config/config.sh"
 unset _DBMS_ENTRY_DIR
 
+# Source modules in this Bash process so they share functions and CURRENT_DB.
 source "${BASE_DIR}/lib/common.sh"
 source "${BASE_DIR}/lib/validation.sh"
 source "${BASE_DIR}/lib/storage.sh"
