@@ -1,0 +1,134 @@
+# BashDBMS
+
+BashDBMS is a modular database-management project written in Bash. Its scripts
+are sourced by one entry point so menu actions can share functions and the
+`CURRENT_DB` variable in the same Bash process.
+
+## Run the project
+
+### 1. Install the requirements
+
+- Bash
+- Git
+- On Windows, install Git for Windows to get Git Bash.
+
+### 2. Download the project
+
+In a terminal, clone the repository and enter its folder:
+
+```bash
+git clone https://github.com/RowanFayez/BashDBMS.git
+cd BashDBMS
+```
+
+### 3. Start BashDBMS
+
+On Linux or macOS, run:
+
+```bash
+bash dbms.sh
+```
+
+On Windows, open **Git Bash**, navigate to the project folder, and run the same
+command:
+
+```bash
+cd /path/to/BashDBMS
+bash dbms.sh
+```
+
+If running from PowerShell, use Git Bash explicitly:
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .\dbms.sh
+```
+
+PowerShell's `bash` command may start WSL instead. If WSL is not configured, use
+Git Bash as shown above.
+
+### 4. Use the menu
+
+Choose a number and press Enter. Create, list, connect to, or drop databases
+from the main menu. New databases are stored under `data/databases/`. Dropping
+a database asks for confirmation before removing its directory and contents.
+Choose **5** to exit.
+
+The database menu currently only displays a heading and returns; table and
+record operations are not implemented yet.
+
+You can also launch the application from another working directory by passing
+the full path to `dbms.sh`:
+
+```bash
+bash "/path/to/BashDBMS/dbms.sh"
+```
+
+The script locates its own directory, so the caller's current directory does
+not determine where project files or data are found.
+
+## Main menu
+
+1. **Create Database** — creates a directory under `data/databases`.
+2. **List Databases** — lists database directories in that location.
+3. **Connect To Database** — sets `CURRENT_DB` and calls the database menu.
+4. **Drop Database** — asks for confirmation before deleting that database and
+   its contents.
+5. **Exit** — returns from the application.
+
+Database names may contain letters, numbers, underscores, and hyphens. The drop
+prompt accepts `y`, `Y`, `yes`, `Yes`, or `YES`; any other answer cancels.
+
+The database menu currently displays a heading and returns. Table and record
+operations are placeholders and are not implemented yet.
+
+## Project structure
+
+```text
+BashDBMS/
+├── dbms.sh
+├── config/
+│   └── config.sh
+├── lib/
+│   ├── common.sh
+│   ├── validation.sh
+│   └── storage.sh
+├── menus/
+│   ├── main_menu.sh
+│   └── database_menu.sh
+├── database/
+│   ├── create_database.sh
+│   ├── list_databases.sh
+│   ├── connect_database.sh
+│   └── drop_database.sh
+├── table/
+│   ├── create_table.sh
+│   ├── list_tables.sh
+│   └── drop_table.sh
+├── records/
+│   ├── insert_record.sh
+│   ├── select_records.sh
+│   ├── delete_record.sh
+│   └── update_record.sh
+└── data/
+    └── databases/
+```
+
+- `dbms.sh` loads configuration, shared libraries, menus, and operation scripts,
+  then starts the main menu when run directly.
+- `config/config.sh` resolves `BASE_DIR` from its own location and defines
+  `DATA_DIR`, `DB_DIR`, and the initially empty `CURRENT_DB`.
+- `lib/` contains common terminal output, validation, and filesystem helpers.
+- `menus/` contains the main menu and the database-menu placeholder.
+- `database/` contains the implemented database directory operations.
+- `table/` and `records/` reserve separate modules for future operations.
+- `data/databases/` stores database directories created by the application.
+
+## Check Bash syntax
+
+Run this from the project root in Bash:
+
+```bash
+while IFS= read -r -d '' script; do
+    bash -n "$script" || exit 1
+done < <(find . -type f -name '*.sh' -not -path './.git/*' -print0)
+```
