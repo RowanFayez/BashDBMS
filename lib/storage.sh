@@ -6,6 +6,8 @@ create_directory() {
 }
 
 delete_directory() {
+    # rmdir intentionally removes only empty directories; dropping a database
+    # uses a separate confirmed operation because it may contain data.
     [[ -n "${1:-}" && -d "$1" ]] || return 1
     rmdir -- "$1"
 }
