@@ -82,4 +82,70 @@ create_table()
 
     
 
+
+
+    # Display available columns
+    echo ""
+    echo "Choose Primary Key:"
+
+    for (( i=0; i<columns_count; i++ ))
+    do
+        echo "$((i + 1)). ${column_names[$i]} (${column_types[$i]})"
+    done
+
+    # Ask for Primary Key
+    read -r -p "Enter Primary Key column number: " pk_choice
+
+    # Validate Primary Key choice
+    if [[ ! "$pk_choice" =~ ^[1-9][0-9]*$ ]] ||
+       (( pk_choice > columns_count )); then
+
+        echo "Invalid Primary Key choice!"
+        return 1
+    fi
+
+    # Get Primary Key column name
+    primary_key="${column_names[$((pk_choice - 1))]}"
+
+    echo "Primary Key: $primary_key"
+
+
+    # Create table directory
+    table_path="${DB_DIR}/${CURRENT_DB}/${table_name}"
+
+    if ! create_directory "$table_path"; then
+        echo "Error: Could not create table directory!"
+        return 1
+    fi
+
+    # Create metadata and records files
+    metadata_file="${table_path}/metadata"
+    records_file="${table_path}/records"
+
+    touch "$metadata_file"
+    touch "$records_file"
+
+    # Save column information in metadata
+    for (( i=0; i<columns_count; i++ ))
+    do
+        if [[ "${column_names[$i]}" == "$primary_key" ]]; then
+            constraint="PK"
+        else
+            constraint="NO"
+        fi
+
+        printf '%s|%s|%s\n' \
+            "${column_names[$i]}" \
+            "${column_types[$i]}" \
+            "$constraint" >> "$metadata_file"
+    done
+
+    echo "Table created successfully!"
+
+
+
+
+
+
+
 }
