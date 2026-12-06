@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 database_menu() {
@@ -6,7 +5,6 @@ database_menu() {
 
     while true; do
         print_header "Database Menu: ${CURRENT_DB:-No database connected}"
-
         printf '1) Create Table\n'
         printf '2) List Tables\n'
         printf '3) Drop Table\n'
@@ -22,13 +20,13 @@ database_menu() {
         fi
 
         case "$choice" in
-            1) create_table ;;
-            2) list_tables ;;
-            3) drop_table ;;
-            4) insert_record ;;
-            5) select_records ;;
-            6) delete_record ;;
-            7) update_record ;;
+            1) print_error "Create Table is not implemented yet." ;;
+            2) print_error "List Tables is not implemented yet." ;;
+            3) print_error "Drop Table is not implemented yet." ;;
+            4) print_error "Insert Into Table is not implemented yet." ;;
+            5) print_error "Select From Table is not implemented yet." ;;
+            6) print_error "Delete From Table is not implemented yet." ;;
+            7) print_error "Update Table is not implemented yet." ;;
             8) return 0 ;;
             "")
                 print_error "Please enter a menu option."
@@ -39,4 +37,3 @@ database_menu() {
         esac
     done
 }
-
