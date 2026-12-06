@@ -10,7 +10,7 @@ delete_record()
     fi
 
     # Ask for table name
-    read -r -p "Enter table name: " table_name
+    ui_input table_name "Enter table name:" || return 0
 
     # Validate table name
     if ! validate_name "$table_name"; then
@@ -57,7 +57,7 @@ delete_record()
     fi
 
     # Ask for Primary Key value
-    read -r -p "Enter Primary Key value to delete: " pk_value
+    ui_input pk_value "Enter Primary Key value to delete:" || return 0
 
     if [[ -z "$pk_value" ]]; then
         echo "Error: Primary Key cannot be empty!"

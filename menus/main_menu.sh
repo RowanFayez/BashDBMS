@@ -17,17 +17,12 @@ main_menu() {
     local choice
 
     while true; do
-        print_header "BashDBMS Main Menu"
-        printf '1) Create Database\n'
-        printf '2) List Databases\n'
-        printf '3) Connect To Database\n'
-        printf '4) Drop Database\n'
-        printf '5) Exit\n'
-
-        if ! read -r -p "Choose an option: " choice; then
-            printf '\n'
-            return 0
-        fi
+        ui_menu choice "BashDBMS Main Menu" "Choose an action:" \
+            1 "Create Database" \
+            2 "List Databases" \
+            3 "Connect To Database" \
+            4 "Drop Database" \
+            5 "Exit" || return 0
 
         case "$choice" in
             1)

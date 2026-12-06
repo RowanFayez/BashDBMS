@@ -10,7 +10,7 @@ drop_table()
     fi
 
     # Ask for table name
-    read -r -p "Enter table name to drop: " table_name
+    ui_input table_name "Enter table name to drop:" || return 0
 
     # Validate table name
     if ! validate_name "$table_name"; then
@@ -25,9 +25,7 @@ drop_table()
     fi
 
     # Ask for confirmation
-    read -r -p "Are you sure you want to delete this table? (yes/no): " confirmation
-
-    if [[ "$confirmation" != "yes" ]]; then
+    if ! ui_confirm "Are you sure you want to delete this table?"; then
         echo "Drop table cancelled."
         return 0
     fi

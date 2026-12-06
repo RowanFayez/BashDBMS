@@ -10,17 +10,19 @@ list_databases() {
         return 1
     fi
 
-    print_header "Databases"
+    local databases=""
     # Only inspect immediate real directories; do not follow symlinked entries.
     for database_path in "${DB_DIR}"/*; do
         [[ -d "$database_path" && ! -L "$database_path" ]] || continue
         database_name="${database_path##*/}"
-        printf '%s\n' "$database_name"
+        databases+="${database_name}"$'\n'
         found=1
     done
 
     if [[ "$found" -eq 0 ]]; then
-        printf 'No databases found.\n'
+        databases="No databases found."
     fi
+
+    ui_info "Databases" "$databases"
 }
 
