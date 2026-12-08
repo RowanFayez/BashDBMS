@@ -7,12 +7,17 @@ run_database_menu_action() {
     local status=0
     local output_file
 
+    if [[ "${DBMS_UI:-terminal}" != "zenity" ]]; then
+        "$function_name"
+        return $?
+    fi
+
     output_file="$(mktemp)" || {
         print_error "Could not create a temporary output file."
         return 1
     }
 
-    if "$function_name" >"$output_file" 2>&1; then
+    if "$function_name" >"$output_file"; then
         status=0
     else
         status=$?

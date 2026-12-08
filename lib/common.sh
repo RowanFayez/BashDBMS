@@ -25,11 +25,11 @@ ui_menu() {
 ui_input() {
     local variable_name="$1"
     local prompt="$2"
-    local value
+    local input_value
 
     printf '%s ' "$prompt" >&2
-    IFS= read -r value || return 1
-    printf -v "$variable_name" '%s' "$value"
+    IFS= read -r input_value || return 1
+    printf -v "$variable_name" '%s' "$input_value"
 }
 
 ui_info() {

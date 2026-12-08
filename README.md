@@ -12,11 +12,11 @@ are sourced by one entry point so menu actions can share functions and the
 - Optional GUI: Zenity. On Windows, use WSL with WSLg enabled to display
   Zenity windows.
 
-For the GUI, install Zenity in Ubuntu on WSL with:
+For the GUI, install Zenity and xdotool in Ubuntu on WSL with:
 
 ```bash
 sudo apt update
-sudo apt install zenity
+sudo apt install zenity xdotool
 ```
 
 ### 2. Download the project
@@ -45,6 +45,9 @@ bash dbms_zenity.sh
 The GUI checks for Zenity and a graphical display before starting. On Windows,
 the project must be accessible from WSL (for example, under `/mnt/c/...`); Git
 Bash does not provide the WSLg display needed by Zenity.
+
+Zenity dialogs use a consistent size and are moved to the same screen position
+with xdotool. The GUI forces Zenity to use WSLg's X11 display for positioning.
 
 ### 4. Use the menu
 
