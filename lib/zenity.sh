@@ -73,6 +73,10 @@ ui_menu() {
     local selected
     shift 3
 
+    # Calculate dialog height based on number of options
+    local row_count=$(( $# / 2 ))
+    local dialog_height=$(( 180 + row_count * 28 ))
+
     selected="$(zenity_dialog --list \
         --modal \
         --title="$title" \
@@ -80,8 +84,9 @@ ui_menu() {
         --column="Option" \
         --column="Action" \
         --width=480 \
-        --height=320 \
+        --height="$dialog_height" \
         "$@")" || return 1
+
     printf -v "$variable_name" '%s' "$selected"
 }
 
@@ -92,10 +97,13 @@ ui_input() {
 
     input_value="$(zenity_dialog --entry \
         --modal \
-        --title="BashDBMS" \
+        --title="BashDBMS - Input" \
         --text="$prompt" \
-        --width=480 \
-        --height=160)" || return 1
+        --width=520 \
+        --height=180 \
+        --ok-label="Submit" \
+        --cancel-label="Cancel")" || return 1
+
     printf -v "$variable_name" '%s' "$input_value"
 }
 
@@ -105,29 +113,33 @@ ui_info() {
         --no-markup \
         --title="$1" \
         --text="$2" \
-        --width=480 \
-        --height=200
+        --width=520 \
+        --height=200 \
+        --ok-label="OK"
 }
 
 ui_confirm() {
     zenity_dialog --question \
         --modal \
-        --title="BashDBMS" \
+        --title="BashDBMS - Confirmation" \
         --text="$1" \
-        --width=480 \
-        --height=200
+        --width=520 \
+        --height=200 \
+        --ok-label="Yes" \
+        --cancel-label="No"
 }
 
 print_success() {
-    ui_info "BashDBMS" "Success: $*"
+    ui_info "BashDBMS - Success" "✓ $*"
 }
 
 print_error() {
     zenity_dialog --error \
         --modal \
         --no-markup \
-        --title="BashDBMS" \
-        --text="Error: $*" \
-        --width=480 \
-        --height=200
+        --title="BashDBMS - Error" \
+        --text="✗ $*" \
+        --width=520 \
+        --height=200 \
+        --ok-label="OK"
 }
