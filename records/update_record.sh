@@ -10,7 +10,7 @@ update_record()
     fi
 
     # Ask for table name
-    read -r -p "Enter table name: " table_name
+    ui_input table_name "Enter table name:" || return 0
 
     # Validate table name
     if ! validate_name "$table_name"; then
@@ -65,7 +65,7 @@ update_record()
     fi
 
     # Ask for Primary Key value
-    read -r -p "Enter Primary Key value to update: " pk_value
+    ui_input pk_value "Enter Primary Key value to update:" || return 0
 
     if [[ -z "$pk_value" ]]; then
         echo "Error: Primary Key cannot be empty!"
@@ -85,7 +85,7 @@ update_record()
     done
 
     # Ask which column to update
-    read -r -p "Enter column number: " column_choice
+    ui_input column_choice "Enter column number:" || return 0
 
     if [[ ! "$column_choice" =~ ^[1-9][0-9]*$ ]] ||
        (( column_choice > ${#column_names[@]} )); then
@@ -97,7 +97,7 @@ update_record()
     column_index=$((column_choice - 1))
 
     # Ask for new value
-    read -r -p "Enter new value: " new_value
+    ui_input new_value "Enter new value:" || return 0
 
     # Validate new value according to data type
     case "${column_types[$column_index]}" in

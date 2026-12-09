@@ -4,10 +4,7 @@ create_database() {
     local database_name
     local database_path
 
-    if ! read -r -p "Enter database name: " database_name; then
-        print_error "Could not read the database name."
-        return 1
-    fi
+    ui_input database_name "Enter database name:" || return 0
 
     if ! validate_name "$database_name"; then
         print_error "Invalid database name. Use only letters, numbers, underscores, and hyphens."

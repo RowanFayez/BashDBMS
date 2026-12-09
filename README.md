@@ -8,9 +8,16 @@ are sourced by one entry point so menu actions can share functions and the
 
 ### 1. Install the requirements
 
-- Bash
-- Git
-- On Windows, install Git for Windows to get Git Bash.
+- Bash and Git.
+- Optional GUI: Zenity. On Windows, use WSL with WSLg enabled to display
+  Zenity windows.
+
+For the GUI, install Zenity and xdotool in Ubuntu on WSL with:
+
+```bash
+sudo apt update
+sudo apt install zenity xdotool
+```
 
 ### 2. Download the project
 
@@ -23,39 +30,35 @@ cd BashDBMS
 
 ### 3. Start BashDBMS
 
-On Linux or macOS, run:
+Run the terminal version with:
 
 ```bash
 bash dbms.sh
 ```
 
-On Windows, open **Git Bash**, navigate to the project folder, and run the same
-command:
+For the separate Zenity GUI, run this in WSL with WSLg enabled:
 
 ```bash
-cd /path/to/BashDBMS
-bash dbms.sh
+bash dbms_zenity.sh
 ```
 
-If running from PowerShell, use Git Bash explicitly:
+The GUI checks for Zenity and a graphical display before starting. On Windows,
+the project must be accessible from WSL (for example, under `/mnt/c/...`); Git
+Bash does not provide the WSLg display needed by Zenity.
 
-```powershell
-& "C:\Program Files\Git\bin\bash.exe" .\dbms.sh
-```
-
-PowerShell's `bash` command may start WSL instead. If WSL is not configured, use
-Git Bash as shown above.
+Zenity dialogs use a consistent size and are moved to the same screen position
+with xdotool. The GUI forces Zenity to use WSLg's X11 display for positioning.
 
 ### 4. Use the menu
 
-Choose a number and press Enter. Create, list, connect to, or drop databases
-from the main menu. New databases are stored under `data/databases/`. Dropping
-a database asks for confirmation before removing its directory and contents.
-Choose **5** to exit.
+Choose an action in the selected interface. Create, list, connect to, or drop
+databases from the main menu. New databases are stored under `data/databases/`.
+Dropping a database asks for confirmation before removing its directory and
+contents. Choose **Exit** to close the application.
 
 After a successful connection, the database menu displays table and record
-options. Selecting options 1–7 reports that the operation is not implemented
-yet. Choose **8** to return to the main menu.
+options. Their prompts and results use Zenity dialogs. Choose **8** to return
+to the main menu.
 
 You can also launch the application from another working directory by passing
 the full path to `dbms.sh`:
@@ -79,8 +82,7 @@ not determine where project files or data are found.
 Database names may contain letters, numbers, underscores, and hyphens. The drop
 prompt accepts `y`, `Y`, `yes`, `Yes`, or `YES`; any other answer cancels.
 
-The database menu displays the following options, but these operations are
-placeholders and are not implemented yet:
+The database menu provides these table and record operations:
 
 1. Create Table
 2. List Tables
@@ -96,10 +98,12 @@ placeholders and are not implemented yet:
 ```text
 BashDBMS/
 ├── dbms.sh
+├── dbms_zenity.sh
 ├── config/
 │   └── config.sh
 ├── lib/
 │   ├── common.sh
+│   ├── zenity.sh
 │   ├── validation.sh
 │   └── storage.sh
 ├── menus/

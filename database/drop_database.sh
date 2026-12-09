@@ -2,13 +2,9 @@
 
 drop_database() {
     local database_name
-    local confirmation
     local database_path
 
-    if ! read -r -p "Enter database name to drop: " database_name; then
-        print_error "Could not read the database name."
-        return 1
-    fi
+    ui_input database_name "Enter database name to drop:" || return 0
 
     if ! validate_name "$database_name"; then
         print_error "Invalid database name. Use only letters, numbers, underscores, and hyphens."
@@ -21,19 +17,10 @@ drop_database() {
     fi
 
     database_path="${DB_DIR}/${database_name}"
-    if ! read -r -p "Drop database '${database_name}' and its contents? [y/N]: " confirmation; then
-        print_error "Could not read the confirmation."
-        return 1
+    if ! ui_confirm "Drop database '${database_name}' and its contents?"; then
+        ui_info "BashDBMS" "Drop cancelled."
+        return 0
     fi
-
-    case "$confirmation" in
-        y|Y|yes|YES|Yes)
-            ;;
-        *)
-            printf 'Drop cancelled.\n'
-            return 0
-            ;;
-    esac
 
     # The validated name limits deletion to one direct child of DB_DIR.
     if ! rm -r -- "$database_path"; then

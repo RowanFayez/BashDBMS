@@ -10,7 +10,7 @@ select_records()
     fi
 
     # Ask for table name
-    read -r -p "Enter table name: " table_name
+    ui_input table_name "Enter table name:" || return 0
 
     # Validate table name
     if ! validate_name "$table_name"; then

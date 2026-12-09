@@ -10,7 +10,7 @@ create_table()
     fi
 
     # Ask for table name
-    read -r -p "Enter table name: " table_name
+    ui_input table_name "Enter table name:" || return 0
 
     # Validate table name
     if ! validate_name "$table_name"; then
@@ -31,7 +31,7 @@ create_table()
     column_types=()
 
     # Ask for number of columns
-    read -r -p "Enter number of columns: " columns_count
+    ui_input columns_count "Enter number of columns:" || return 0
 
     # Validate number of columns
     if [[ ! "$columns_count" =~ ^[1-9][0-9]*$ ]]; then
@@ -45,7 +45,7 @@ create_table()
         echo "Column $((i + 1))"
 
         # Get column name
-        read -r -p "Enter column name: " column_name
+        ui_input column_name "Enter column name:" || return 0
 
         if ! validate_name "$column_name"; then
             echo "Invalid column name!"
@@ -62,7 +62,7 @@ create_table()
         done
 
         # Get data type
-        read -r -p "Enter data type (INT, STRING, FLOAT): " data_type
+        ui_input data_type "Enter data type (INT, STRING, FLOAT):" || return 0
 
         case "$data_type" in
             INT|STRING|FLOAT)
@@ -94,7 +94,7 @@ create_table()
     done
 
     # Ask for Primary Key
-    read -r -p "Enter Primary Key column number: " pk_choice
+    ui_input pk_choice "Enter Primary Key column number:" || return 0
 
     # Validate Primary Key choice
     if [[ ! "$pk_choice" =~ ^[1-9][0-9]*$ ]] ||

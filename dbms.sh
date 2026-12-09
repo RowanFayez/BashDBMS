@@ -7,6 +7,17 @@ unset _DBMS_ENTRY_DIR
 
 # Source modules in this Bash process so they share functions and CURRENT_DB.
 source "${BASE_DIR}/lib/common.sh"
+case "${DBMS_UI:-terminal}" in
+    terminal)
+        ;;
+    zenity)
+        source "${BASE_DIR}/lib/zenity.sh" || exit 1
+        ;;
+    *)
+        printf 'Unknown UI mode: %s\n' "$DBMS_UI" >&2
+        exit 1
+        ;;
+esac
 source "${BASE_DIR}/lib/validation.sh"
 source "${BASE_DIR}/lib/storage.sh"
 
