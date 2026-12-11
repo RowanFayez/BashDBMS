@@ -146,3 +146,7 @@ while IFS= read -r -d '' script; do
     bash -n "$script" || exit 1
 done < <(find . -type f -name '*.sh' -not -path './.git/*' -print0)
 ```
+
+## Link of demo video
+https://drive.google.com/file/d/11Q9ou4Tw5mR8-XwF9uai-M60S-ubqX-T/view?usp=sharing
+
